@@ -27,18 +27,7 @@ Note that the emulator will not work properly in most mobile devices, including 
 
 ### Allowing Pop-up Windows
 
-By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisers from opening pop-up windows all over your screen. Depending on its configuration, however, the retro-lgp21 emulator may open one or more pop-up windows. It will not function properly if these windows are blocked from opening.
-
-There are separate windows for each of the non-default I/O devices. The Flexowriter typewriter with its integrated paper tape reader and punch are standard devices that are part main emulator window &ndash; they cannot be removed from the configuration. Implementing other devices as separate windows supports variable configurations, which is especially important if you have a smaller screen. It also allows you to take advantage of multiple screens. You can minimize individual windows if you don't need to see them, and restore them later as necessary.
-
-If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the host from which the emulator is loaded. You should only need to do this once for a given host and browser on your workstation.
-
-Most browsers will allow you to completely disable pop-up window blocking, but allowing any page from any origin to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that domain name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
-
-  * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add domain names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
-  * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter domain names and indicate they are allowed to open pop-ups.
-  * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add domain names that are allowed to open pop-ups, using the same format as for Chrome.
-  * In Apple Safari for OS X, go to the site where the emulator is hosted and display the Home Page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the host name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
+By default, most modern browsers restrict the ability of a web page to open additional windows on the screen. The primary reason for this is to prevent advertisers from opening pop-up windows all over your screen. Depending on its configuration, however, the retro-lgp21 emulator may open one or more pop-up windows. It will not function properly if these windows are blocked from opening. See the [Enabling Pop-up Windows](#enabling-pop-up-windows) section of the Appendix for information on preventing pop-up windows from being blocked by your browser.
 
 
 ## The Web Server
@@ -60,20 +49,25 @@ This section describes how to run the emulator and prepare it to run LGP-21 prog
 
 To run the emulator from our hosting site:
 
-  * In your browser, access the page at http://www.phkimpel.us/LGP-21/.
+  * In your browser, access the site at http://www.phkimpel.us/LGP-21/.
   * Click the "LGP-21 Emulator Home Page" link on that page.
-  * On the resulting page, click the blue **Start the Emulator** button.
+
+The page at that URL looks like this:
+
+![retro-lgp21 Emulator Site Page](images/lgp21-Site-Page.png)
 
 To run the emulator from another web server:
 
-  * Open the `webUI/LGP21.html` page under the URL for the virtual directory you have set up.
-  * On the resulting page, click the blue **Start the Emulator** button.
+  * In your browser, navigate to the web site you have set up.
+  * Open the `webUI/LGP21.html` page under the URL for the virtual directory at that site you have set up.
 
-The emulator Home Page should look similar to this:
+Using either method should display the emulator's Home Page:
 
 ![retro-lgp21 Emulator Home Page](images/lgp21-Home-Page.png)
 
-When you start the emulator, it will overlay the Home Page with the emulator's Control Panel and Flexowriter typewriter views. Depending on the currently-established configuration, it may open other sub-windows for I/O devices. These windows may be resized and moved around your screen in any way you wish. The Home Page overlay looks similar to this:
+On that page, click the blue **Start the Emulator** button.
+
+When you start the emulator, it will overlay the Home Page with the emulator's Control Panel and Flexowriter Panel. Depending on the currently-established configuration, it may open other pop-up windows for I/O devices. These windows may be resized and moved around your screen in any way you wish. That overlay looks similar to this:
 
 ![Emulator Main Page](images/lgp21-Main-Page.png)
 
@@ -116,7 +110,7 @@ The LGP-21 document archive at [bitsavers.org](https://bitsavers.org/pdf/general
 
 Since the retro-lgp21 emulator user interface is designed to mimic the Control Panel and Flexowriter of a real LGP-21, you must be somewhat familiar with the way those devices worked. The best guides for this are the Reference and Programming Manuals.
 
-Additional manuals, many in German, are available through [Jürgen Müller's LGP-21 site](https://www.e-basteln.de/computing/lgp21/lgp21-links/#start).
+Additional manuals, many in German, are available through [Jürgen Müller's LGP-21 site](https://www.e-basteln.de/computing/lgp21/lgp21-links/#start) and from the [Technikum29 Museum's GitHub site][in German](https://github.com/technikum29/LGP-21/blob/main/manuals/).
 
 The LGP-21 was derived from and is mostly compatible with the better-known General Precision LGP-30. Information in many of the [LGP-30 manuals on bitsavers](https://bitsavers.org/pdf/generalPrecision/LGP-30/) may also be useful.
 
@@ -124,6 +118,22 @@ Operating and technical information on the Friden Flexowriter is also available 
 
 
 # Appendix
+
+
+## Enabling Pop-up Windows
+
+This section describes how to enable pop-up windows in your browser to enable the emulator to run successfully.
+
+There are separate windows for each of the non-default I/O devices. The Flexowriter typewriter with its integrated paper tape reader and punch are standard devices that are part main emulator window &ndash; they cannot be removed from the configuration. Implementing other devices as separate windows supports variable configurations, which is especially important if you have a smaller screen. It also allows you to take advantage of multiple screens. You can minimize individual windows if you don't need to see them, and restore them later as necessary.
+
+If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the host from which the emulator is loaded. You should only need to do this once for a given host and browser on your workstation.
+
+Most browsers will allow you to completely disable pop-up window blocking, but allowing any page from any origin to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that domain name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
+
+  * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add domain names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
+  * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter domain names and indicate they are allowed to open pop-ups.
+  * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add domain names that are allowed to open pop-ups, using the same format as for Chrome.
+  * In Apple Safari for OS X, go to the site where the emulator is hosted and display the Home Page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the host name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
 
 
 ## Setting Up a Web Server
