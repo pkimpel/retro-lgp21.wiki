@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="8.5in"
+   height="11in"
+   viewBox="0 0 8.5 11"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   sodipodi:docname="Drawings.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="in"
+     showgrid="false"
+     inkscape:zoom="0.76702441"
+     inkscape:cx="397.64054"
+     inkscape:cy="561.25984"
+     inkscape:window-width="1301"
+     inkscape:window-height="1041"
+     inkscape:window-x="594"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="in"
+       originx="0"
+       originy="0"
+       spacingx="0.2"
+       spacingy="0.2"
+       empcolor="#3f3fff"
+       empopacity="0.25098039"
+       color="#3f3fff"
+       opacity="0.1254902"
+       empspacing="5"
+       dotted="true"
+       gridanglex="30"
+       gridanglez="30"
+       visible="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <marker
+       style="overflow:visible"
+       id="ConcaveTriangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Concave triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.7)"
+         d="M -2,-4 9,0 -2,4 c 2,-2.33 2,-5.66 0,-8 z"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:none"
+         id="path7" />
+    </marker>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g14"
+       inkscape:export-filename="Flexowriter-Components.png"
+       inkscape:export-xdpi="74.867"
+       inkscape:export-ydpi="74.867">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect1"
+         width="1.1929109"
+         height="0.59291089"
+         x="0.82849038"
+         y="1.0132161" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';letter-spacing:0px;word-spacing:0px;stroke-width:0.0104167;stroke-dasharray:none"
+         x="0.99644476"
+         y="1.3456484"
+         id="text1"><tspan
+           sodipodi:role="line"
+           id="tspan1"
+           style="stroke-width:0.0104167;stroke-dasharray:none"
+           x="0.99644476"
+           y="1.3456484">Tape Reader</tspan></text>
+    </g>
+    <g
+       id="g13"
+       transform="translate(-0.0237661)">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect2"
+         width="1.1929109"
+         height="0.59291089"
+         x="2.5124872"
+         y="1.0132161" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';letter-spacing:0px;word-spacing:0px;stroke-width:0.0104167;stroke-dasharray:none"
+         x="2.7834554"
+         y="1.3456484"
+         id="text2"><tspan
+           sodipodi:role="line"
+           id="tspan2"
+           style="stroke-width:0.0104167;stroke-dasharray:none"
+           x="2.7834554"
+           y="1.3456484">Keyboard</tspan></text>
+    </g>
+    <g
+       id="g9">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect3"
+         width="1.1929109"
+         height="0.59291089"
+         x="4.1829033"
+         y="1.0132161" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+         x="4.786581"
+         y="1.2725757"
+         id="text3"><tspan
+           sodipodi:role="line"
+           id="tspan3"
+           style="text-align:center;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+           x="4.786581"
+           y="1.2725757">LGP-21</tspan><tspan
+           sodipodi:role="line"
+           style="text-align:center;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+           x="4.786581"
+           y="1.446187"
+           id="tspan9">Print</tspan></text>
+    </g>
+    <g
+       id="g12"
+       transform="translate(0,-0.1086449)">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect4"
+         width="1.1929109"
+         height="0.59291089"
+         x="2.5124872"
+         y="2.3305361" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';letter-spacing:0px;word-spacing:0px;stroke-width:0.0104167;stroke-dasharray:none"
+         x="2.8618517"
+         y="2.6767013"
+         id="text4"><tspan
+           sodipodi:role="line"
+           id="tspan4"
+           style="stroke-width:0.0104167;stroke-dasharray:none"
+           x="2.8618517"
+           y="2.6767013">Control</tspan></text>
+    </g>
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+       id="rect5"
+       width="1.1929109"
+       height="0.59291089"
+       x="4.2236452"
+       y="3.4577274" />
+    <text
+       xml:space="preserve"
+       style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+       x="4.827323"
+       y="3.717087"
+       id="text5"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         style="text-align:center;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+         x="4.827323"
+         y="3.717087">LGP-21</tspan><tspan
+         sodipodi:role="line"
+         style="text-align:center;text-anchor:middle;stroke-width:0.0104167;stroke-dasharray:none"
+         x="4.827323"
+         y="3.8906982"
+         id="tspan8">Input</tspan></text>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.0175994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#ConcaveTriangle)"
+       d="M 1.4851181,1.6900805 C 2.3811589,2.1322139 2.3811589,2.1322139 2.3811589,2.1322139"
+       id="path14" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.017461;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#ConcaveTriangle)"
+       d="m 3.0759024,1.642084 0.01397,0.4397923"
+       id="path15"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.0175994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#ConcaveTriangle)"
+       d="M 4.7266921,1.6900805 C 3.8306513,2.1322139 3.8306513,2.1322139 3.8306513,2.1322139"
+       id="path16" />
+    <g
+       id="g10"
+       transform="translate(0.03734666)">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect6"
+         width="1.1929109"
+         height="0.59291089"
+         x="2.4989066"
+         y="3.4305663" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';letter-spacing:0px;word-spacing:0px;stroke-width:0.0104167;stroke-dasharray:none"
+         x="2.8564432"
+         y="3.7763247"
+         id="text6"><tspan
+           sodipodi:role="line"
+           id="tspan6"
+           style="stroke-width:0.0104167;stroke-dasharray:none"
+           x="2.8564432"
+           y="3.7763247">Printer</tspan></text>
+    </g>
+    <g
+       id="g11">
+      <rect
+         style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:0.014;stroke-linecap:round;stroke-miterlimit:0;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:stroke fill markers"
+         id="rect7"
+         width="1.1929109"
+         height="0.59291089"
+         x="0.88281286"
+         y="3.4441469" />
+      <text
+         xml:space="preserve"
+         style="font-size:0.138889px;line-height:1.25;font-family:'Arial Rounded MT Bold';-inkscape-font-specification:'Arial Rounded MT Bold, ';letter-spacing:0px;word-spacing:0px;stroke-width:0.0104167;stroke-dasharray:none"
+         x="1.089016"
+         y="3.7765791"
+         id="text7"><tspan
+           sodipodi:role="line"
+           id="tspan7"
+           style="stroke-width:0.0104167;stroke-dasharray:none"
+           x="1.089016"
+           y="3.7765791">Tape Punch</tspan></text>
+    </g>
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.0175994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#ConcaveTriangle)"
+       d="M 1.547618,3.3102163 C 2.4436588,2.8680829 2.4436588,2.8680829 2.4436588,2.8680829"
+       id="path17" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.017461;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#ConcaveTriangle)"
+       d="M 3.10305,3.2957129 3.0953019,2.8559206"
+       id="path18"
+       sodipodi:nodetypes="cc" />
+    <path
+       style="fill:#000000;stroke:#000000;stroke-width:0.0175994;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;marker-start:url(#ConcaveTriangle)"
+       d="M 4.6641922,3.3102163 C 3.7681514,2.8680829 3.7681514,2.8680829 3.7681514,2.8680829"
+       id="path19" />
+  </g>
+</svg>

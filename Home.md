@@ -9,8 +9,8 @@ Click on a link below or select from the table of contents to the right to show 
       * [[Configuring the Emulator|ConfiguringTheEmulator]]
   * Emulator Operations
       * [[Using the Control Panel|UsingTheControlPanel]]
-      <!--
       * [[Using the Flexowriter|UsingTheFlexowriter]]
+      <!--
       * [[Using the Diagnostic Features|UsingTheDiagnosticFeatures]]
       -->
 
