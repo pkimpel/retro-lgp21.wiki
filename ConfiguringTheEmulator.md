@@ -23,7 +23,7 @@ The **DEFAULTS** button will discard the current configuration and replace it wi
 
 ## Persisting the Configuration
 
-The configuration data for the emulator is saved using an HTML5 feature known as Local Storage. This feature is supported by reasonably recent versions of all the major browsers. It allows a web page to store information that will persist across browser sessions and workstation restarts. For example, Firefox stores this data in a SQLite data base on your local disk drive.
+The configuration data for the emulator is saved using an HTML5 feature known as Local Storage. This feature is supported by reasonably recent versions of all the major browsers. It allows a web page to store information that will persist across browser sessions and workstation restarts. For example, Firefox stores this data in a SQLite data base that is part of your browser profile stored on your local disk drive.
 
 Data in Local Storage is subject to the browser's [same-origin policy](https://en.wikipedia.org/wiki/Same-origin_policy), meaning that separate copies of the data are maintained for each combination in the URL scheme (http/https), host name, and port number. Thus, if you are accessing the emulator on two different web sites, you will have a different copy of the configuration data for each one.
 
@@ -31,12 +31,12 @@ The host name is taken literally. For example, you can access the emulator on th
 
 When you first run the emulator in your browser, the emulator will recognize that no configuration data is present, and will automatically create a default configuration for you. This is the same configuration established by the **DEFAULTS** button on the configuration page:
 
-  * No persistent window positioning
-  * Flexowriter typewriter/tape reader/tape punch.
-  * Flexowriter typewriter is configured with a 132-column carriage, left margin in column 1, and tabs set at every five columns (6, 11, 16,... 121, 126).
+  * No persistent window positioning.
+  * Flexowriter with typewriter, tape reader, and tape punch.
+  * Flexowriter typewriter configured for a 132-column carriage, left margin at column 1, and tabs set at every five columns (6, 11, 16,... 121, 126).
   * No other I/O devices.
 
-The following sections discuss the areas of the System Configuration window and how you use them to specify the set of options and peripherals to be included in your emulated LGP-21 system.
+The following sections discuss the parts of the System Configuration window and how you use them to specify the set of options and peripherals to be included in your emulated LGP-21 system.
 
 
 ## System Properties
@@ -45,7 +45,7 @@ This section discusses the emulator's global system properties.
 
 **Persistent Window Positions** &ndash; By default, the emulator will size and position its windows at locations on your primary (or only) workstation display automatically as determined by the size of the display. Ticking this check box causes the emulator to remember each window's position and reinstate the windows in those positions the next time the emulator is initialized.
 
-**Use Multi-Screen Positioning** &ndash; This option is enabled only when the **Persistent Window Positions** check box is ticked. It is effective only when your local workstation has multiple displays and your browser supports the Window Management API. As of this writing, the standard for the API is in draft status and only Google Chrome, Microsoft Edge, Opera, and some Android mobile browsers support it. As a result, the emulator's handling of multiple monitors is both browser-dependent and somewhat complex. See "[Multiple Display Window Positioning](#multiple-display-window-positioning)" below for details.
+**Use Multi-Screen Positioning** &ndash; This option is enabled only when the **Persistent Window Positions** check box is ticked. It is effective only when your local workstation has multiple displays and your browser supports the Window Management API. At present, the standard for the API is in draft status. As a result, the emulator's handling of multiple monitors is both browser-dependent and somewhat complex. See "[Multiple Display Window Positioning](#multiple-display-window-positioning)" below for details.
 
 
 ## Input/Output Devices
@@ -91,7 +91,7 @@ The emulator maintains window position and size information for each of its wind
 
 The emulator persists window size and position information across emulator restarts separately for Single and Multiple modes, but not for Auto mode. This allows you to maintain different window configurations for single- and multiple-display workstation configurations, e.g., a laptop that you use at your desk with one or more additional displays, but also standalone with only the laptop's screen.
 
-If neither check box is ticked, the browser will use "Auto" mode positioning. Windows will be positioned automatically. If you have multiple monitors, the windows should be placed on the same display as the main window.
+If neither check box is ticked, the browser will use "Auto" mode positioning and windows will be positioned automatically by the emulator. If you have multiple monitors, all sub-windows will be opened on the same display as the main window.
 
 Ticking **Persistent Window Positions** will enable "Single" mode positioning. The sizes and positions of the windows will be saved when the emulator is powered off, and the emulator will attempt to restore the windows to those positions the next time it is started.
 

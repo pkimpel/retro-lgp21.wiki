@@ -1,4 +1,4 @@
-## Getting Started with the retro-lgp21 Emulator
+# Getting Started with the retro-lgp21 Emulator
 
 The retro-lgp21 emulator is an implementation of the General Precision LGP-21 computer system. The LGP-21 was a transistorized, binary, disk-memory system introduced in 1963. This page describes how to set up and start the emulator.
 
@@ -59,7 +59,7 @@ The page at that URL looks like this:
 To run the emulator from another web server:
 
   * In your browser, navigate to the web site you have set up.
-  * Open the `webUI/LGP21.html` page under the URL for the virtual directory at that site you have set up.
+  * Open the `webUI/LGP21.html` page under the URL for the virtual directory you have set up at that site.
 
 Using either method should display the emulator's Home Page:
 
@@ -71,7 +71,7 @@ When you start the emulator, it will overlay the Home Page with the emulator's C
 
 ![Emulator Main Page](images/lgp21-Main-Page.png)
 
-When the emulator starts, it automatically "powers on." The contents of memory from the previous time the emulator was shut down will be restored. The internal registers, however, will not be restored &ndash; they were implemented as delay lines, and did not retain their values across a power-on/power-off cycle.
+When the emulator starts, it automatically "powers on." The contents of memory from the previous time the emulator was shut down will be restored. The internal registers, however, will not be restored &ndash; they were implemented as delay lines, and did not retain their values across a power-off/power-on cycle.
 
 You may _minimize_ the main (Home Page/Control Panel) page and other I/O device windows, but **_do not close them_** &ndash; closing I/O device windows will render those devices unusable until the emulator is restarted, and closing the main window will terminate the emulator and discard any output you may have generated. The emulator _may_ display an alert if you attempt to close its windows, but this is browser-dependent. Most modern browsers will display a close-window alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
@@ -82,7 +82,7 @@ In addition, while the emulator is running, minimizing the main window or making
 
 The default configuration for the emulator includes the Flexowriter typewriter and its integrated paper-tape reader and punch. To modify this default configuration, click the **Configure System** button on the Home Page before starting the emulator. This button is active only when the emulator is "powered off." See [Configuring the Emulator](ConfiguringTheEmulator) for more information.
 
-To shut down the emulator, _DOUBLE-click_ the **POWER** on the Control Panel. This will stop the processor if it is running, cancel any active I/O operation, and discard any unsaved output.
+To shut down the emulator, _DOUBLE-click_ the white **POWER** lamp on the Control Panel. This will stop the processor if it is running, cancel any active I/O operation, and discard any unsaved output.
 
 For more information on operating the emulator once it is loaded, see these additional wiki pages:
 
@@ -110,7 +110,7 @@ The LGP-21 document archive at [bitsavers.org](https://bitsavers.org/pdf/general
 
 Since the retro-lgp21 emulator user interface is designed to mimic the Control Panel and Flexowriter of a real LGP-21, you must be somewhat familiar with the way those devices worked. The best guides for this are the Reference and Programming Manuals.
 
-Additional manuals, many in German, are available through [Jürgen Müller's LGP-21 site](https://www.e-basteln.de/computing/lgp21/lgp21-links/#start) and from the [Technikum29 Museum's GitHub site][in German](https://github.com/technikum29/LGP-21/blob/main/manuals/).
+Additional manuals, many in German, are available through [Jürgen Müller's LGP-21 site](https://www.e-basteln.de/computing/lgp21/lgp21-links/#start) and from the [Technikum29 Museum's GitHub site](https://github.com/technikum29/LGP-21/blob/main/manuals/).
 
 The LGP-21 was derived from and is mostly compatible with the better-known General Precision LGP-30. Information in many of the [LGP-30 manuals on bitsavers](https://bitsavers.org/pdf/generalPrecision/LGP-30/) may also be useful.
 
@@ -122,17 +122,17 @@ Operating and technical information on the Friden Flexowriter is also available 
 
 ## Enabling Pop-up Windows
 
-This section describes how to enable pop-up windows in your browser to enable the emulator to run successfully.
+This section describes how to enable pop-up windows in your browser to allow the emulator to run successfully.
 
 There are separate windows for each of the non-default I/O devices. The Flexowriter typewriter with its integrated paper tape reader and punch are standard devices that are part main emulator window &ndash; they cannot be removed from the configuration. Implementing other devices as separate windows supports variable configurations, which is especially important if you have a smaller screen. It also allows you to take advantage of multiple screens. You can minimize individual windows if you don't need to see them, and restore them later as necessary.
 
 If windows do not open when you start the emulator, or you get an alert that windows are not opening, you will need to enable pop-ups for the host from which the emulator is loaded. You should only need to do this once for a given host and browser on your workstation.
 
-Most browsers will allow you to completely disable pop-up window blocking, but allowing any page from any origin to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that domain name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the domain is usually `localhost` or the loop-back IP address, `127.0.0.1`.
+Most browsers will allow you to completely disable pop-up window blocking, but allowing any page from any origin to open pop-ups by default is usually not a good idea. Most browsers will also allow you to selectively allow or disallow pop-ups based on the host name from which the page originated. If you are using our hosting server, that host name is `www.phkimpel.us`. If you are running the emulator from a local web server on your workstation, the host name is usually `localhost` or the loop-back IP address, `127.0.0.1`.
 
-  * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add domain names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
-  * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter domain names and indicate they are allowed to open pop-ups.
-  * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add domain names that are allowed to open pop-ups, using the same format as for Chrome.
+  * In Google Chrome, open the Settings tab from the menu. On that tab, select "Privacy and Security" from its menu, then select "Site settings" from the list of options that displays. Scroll down the list of settings and click the entry for "Pop-ups and redirects." On the resulting display, under "Allowed to use pop-ups and redirects," you can add host names in fully-qualified format, e.g., "https://www.phkimpel.us", including "www." if necessary.
+  * In Mozilla Firefox, open the Settings tab from the menu. On that tab select "Privacy & Security" from the list on the left. On the right side of that tab, scroll down to "Permissions" and find the line for "Block pop-up windows." The check box on that line controls the global pop-up setting for the browser. If it is ticked, click the **Exceptions...** button to the right. That will open a dialog on which you can enter host names and indicate they are allowed to open pop-ups.
+  * In Microsoft Edge, open the "Settings" tab from the menu. On that tab, select "Cookies and site permissions" from its menu, and from the resulting list select "Pop-ups and redirects." On the view that opens you can add host names that are allowed to open pop-ups, using the same format as for Chrome.
   * In Apple Safari for OS X, go to the site where the emulator is hosted and display the Home Page, but don't start the emulator yet. Open the Safari Preferences panel and click on the "Websites" tab. In the list on the left of that tab select "Pop-up Windows." In the list on the right of that tab, under "Currently Open Websites," you should see the host name for the emulator's site, probably with a setting of "Block and Notify." Change that to "Allow." The global setting for the browser is below that list: "When visiting other websites." You will normally want to set that to "Block and Notify."
 
 

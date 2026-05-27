@@ -38,12 +38,12 @@ A variety of typewriter carriage widths were available for the Flexowriter. The 
 
   - **Margin Left** is the 1-relative column in which printing will begin on a line. Specifying a value less than 1 is taken as 1 and indicates no margin. The default is no margin.
   - **Columns** is the number of printable columns _beyond the left margin_. Values less than `32` are taken as `32`. The total width of a print line is therefore (`Margin-Left + Columns - 1`) and must not exceed 255. The default is 132 columns.
-  - **Tab Stops** are specified as a comma-delimited list of 1-relative column numbers. Spaces on either side of the commas are optional. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or at or beyond the configured total line width, are ignored. By default, tab stops are set at every five columns (i.e., 6, 11, 16, 21,... 126), but you can set as many stops as desired.
+  - **Tab Stops** are specified as a comma-delimited list of 1-relative column numbers. Spaces on either side of the commas are optional. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or beyond the configured total line width, are ignored. By default, tab stops are set at every five columns (i.e., 6, 11, 16, 21,... 126), but you can set as many stops as desired.
 
 
 ### Shift and Ribbon Color Controls
 
-![LGP-21 Flexowriter Miscellaneous Controls](lgp21-Flexowriter-Misc-Controls.png)
+![LGP-21 Flexowriter Miscellaneous Controls](images/lgp21-Flexowriter-Misc-Controls.png)
 
 Instead of a shift key that you held down to generate upper-case letters and some special characters, the Flexowriter had "Upper-Case" and "Lower-Case" keys that operated more like a Shift-Lock mechanism. The 6-bit tape code used by the Flexowriter was insufficient to represent all of the characters the device was capable of typing, so two codes were assigned to raise and lower the type basket. the Upper- and Lower-Case keys simply generated those shift codes and changed the position of the type basket.
 
@@ -61,20 +61,20 @@ Below the right-hand group of lever switches, two radio buttons labeled **BLACK*
 
 Below the white **MANUAL INPUT** lamp (see [The Lever Switches](#the-lever-switches) below) is a number. This the current column to which the carriage is positioned and where the next character will be output.
 
-On the far right of the Flexowriter frame, across from the ribbon-color controls, is a right-pointing arrow. This arrow is normally gray, but it will turn green when an Input command addressed to the Flexowriter by the LGP-21 is active. It will revert to gray when the Input command terminates.
+On the far right of the Flexowriter frame, across from the ribbon-color controls, is a right-pointing arrow. This arrow is normally gray, but it will turn green when an Input instruction addressed to the Flexowriter from, the LGP-21 is active. It will revert to gray when the Input instruction terminates.
 
 
 ### Typewriter Menu
 
-The contents of the paper area can be printed, saved, or cleared using a menu of buttons that is normally hidden. To display this menu, click the "three-bar"("hamburger") menu icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16" style="opacity:0.5"> in the upper-right of the paper area. This will open a small panel on top of that icon with buttons to control the typewriter output buffer:
+The contents of the paper area can be printed, saved, or cleared using a menu of buttons that is normally hidden. To display this menu, click the "3-bar"("hamburger") menu icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16" style="opacity:0.5"> in the upper-right of the paper area. This will open a small panel on top of that icon with buttons to control the typewriter output buffer:
 
 ![LGP-21 Typewriter Unload Panel](images/lgp21-Flexowriter-Typewriter-Menu.png)
 
-  - **Extract** &ndash; Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another application. If you save directly from the window, make sure you save as _**text**_, not HTML. When you are finished, simply close the temporary window.
+  - **Extract** &ndash; Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another application. If you save directly from the window, _make sure that you save as **text**_, not HTML. When you are finished, simply close the temporary window.
 
-  - **Print** &ndash; Opens a standard print dialog to print the contents of the buffer to a local device. Most modern browsers also have an option to print to a PDF file.
+  - **Print** &ndash; Displays a standard print dialog to print the contents of the buffer to a local device. Most modern browsers also have an option to print to a PDF file.
 
-  - **Save** &ndash; Opens a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
+  - **Save** &ndash; Displays a standard save-file dialog to save the buffer contents as a text file on your local system. The dialog provides a default name, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select how downloads are to be saved.
 
   - **Clear** &ndash; Clears the typewriter output buffer and closes the panel.
 
@@ -89,34 +89,45 @@ At the top of the Flexowriter frame are eight dark blue switches, termed "levers
 
 The lever switches control functions of the Flexowriter related to the paper-tape reader and punch, as well as communication with the LGP-21. Some levers latch when pushed down, others work like momentary-contact push buttons. From left to right, the levers are labeled as follows:
 
-  - **COND STOP** &ndash; When this latching lever is up, a Conditional-Stop code read by the tape reader will stop the reader. If the Flexowriter is in the process of sending data to an Input instruction in the LGP-21, reading the code will also terminate that Input instruction. When the lever is latched down, Conditional-Stop codes will not stop the reader, something that generally should not be done when sending data to the LGP-21. This lever has no effect on sending Conditional-Stop codes (`'`) to the LGP-21 either from the tape reader or the keyboard.
+  - **COND STOP** &ndash; When this latching lever is up, a Conditional-Stop (`'`) code read by the tape reader will stop the reader.
+    - This lever is normally used only when printing or copying tapes locally.
+    - If the Flexowriter is in the process of sending data to the LGP-21 in response to an Input instruction, reading the stop code will also terminate that Input instruction.
+    - When the lever is latched down, Conditional-Stop codes will not stop the reader, something that generally should not be done when sending data to the LGP-21, because once the stop code is sent, the LGP-21 will no longer be listening until it executes another Input instruction addressing the Flexowriter.
+    - This lever has no effect on whether Conditional-Stop codes are sent to the LGP-21 from either the tape reader or the keyboard.
 
-  - **START READ** &ndash; When this momentary lever is pressed the tape reader is placed in a "started" state.
-    - If the LGP-21 has not issued an Input command to the Flexowriter, the reader will begin reading the tape and printing its codes. If the tape punch is enabled (see **PUNCH ON** below), valid codes read from the tape will be echoed to the punch as well. Reading will proceed until a Conditional-Stop code is sensed (providing the **COND STOP** lever is up) or the **STOP READ** lever is pushed.
-    - If the LGP-21 has issued an Input command to the Flexowriter and the **MAN INPUT** lever is up, this will start the tape reader reading, printing, and sending codes to the LGP-21. When a Conditional-Stop code is sensed, the Input command in the LGP-21 terminates, but if the **COND STOP** switch is down, the reader does not stop &ndash; generally something you do not want to happen, because the LGP-21 is no longer listening. If the LGP-21 issues another Input command to the Flexowriter, the reader will start again automatically.
+  - **START READ** &ndash; When this momentary lever is pressed, the tape reader is placed in a "started" state.
+    - If the LGP-21 has not executed an Input instruction addressing the Flexowriter, pressing this lever will begin reading the tape and printing its codes locally.
+      - If the tape punch is enabled (see **PUNCH ON** below), valid codes read from the tape will be echoed to the punch as well.
+      - Reading will proceed until a Conditional-Stop code is sensed (providing the **COND STOP** lever is up) or the **STOP READ** or **START COMP** lever is pressed.
+    - If the LGP-21 has executed an Input instruction addressing the Flexowriter and the **MAN INPUT** lever is up, the tape reader should automatically start reading and sending codes to the LGP-21 until a Conditional-Stop code is sensed.
+      - The codes read will also be printed.
+      - If the **PUNCH ON** lever is down, the codes will be copied to the punch.
+      - It should not be necessary to press the **START READ** button when the LGP-21 executes and Input instruction unless there is no tape in the reader or its tape has already been read to the end. In that case, the I/O is left hanging. You can load a tape image into the reader and press **START READ** to allow the I/O to continue or click the **I/O** lamp on the Control Panel to cancel the I/O.
 
-  - **STOP READ** &ndash; When this momentary lever is pressed, the reader is taken out of the "started" state. If the reader is presently reading, it stops. If an Input command to the Flexowriter was in process, pressing this lever also terminates that Input command. Subsequent Input commands will not start the reader automatically until you press the **START READ** lever.
+  - **STOP READ** &ndash; When this momentary lever is pressed, the reader is taken out of the "started" state. If the reader is presently reading, it stops. If an Input instruction to the Flexowriter was in process, pressing this lever also terminates that Input instruction, as if a Conditional-Stop code had been sensed. Subsequent Input instructions will start the reader again automatically if the **MAN INPUT** lever is up.
 
   - **PUNCH ON** &ndash; When this latching lever is down, any input into the Flexowriter &ndash; from keyboard, tape reader, or the LGP-21 &ndash; is copied to the tape punch in addition to being printed. This lever being down is the only way the Flexowriter can punch tape.
 
-  - **TAPE FEED** &ndash; When this momentary lever is pressed, and provided the **PUNCH ON** lever is down, one Tape-Feed code will be punched. A Tape-Feed code consists of no punches except the small sprocket hole. This generates "blank tape," which is ignored by the tape reader when the tape is read back in. If the lever is held down for more than a quarter-second, the punch will generate Tape-Feed codes at the punch's 10 character/second rate until the lever is released.
+  - **TAPE FEED** &ndash; When this momentary lever is pressed, and provided the **PUNCH ON** lever is down, one Tape-Feed code will be punched. Tape Feed codes are never printed. A Tape-Feed code consists of no punches except the small sprocket hole. This generates "blank tape," which is ignored by the tape reader when the tape is read back in. If the lever is held down for more than a quarter-second, the punch will generate Tape-Feed codes at the punch's 10 character/second rate until the lever is released.
 
-  - **CODE DELETE** &ndash; When this momentary lever is pressed, and provided the **PUNCH ON** lever is down, one Delete code will be punched. A Delete code consists of all six punches plus the small sprocket hole. This code is ignored by the tape reader when the tape is read back in. It was used to over-punch a frame that was punched in error, and is sometimes called the "rubout" code. If the lever is held down for more than a quarter-second, the punch will generate Delete codes at the punch's 10 character/second rate until the lever is released. Note that on a real Flexowriter you had to simultaneously press both the **CODE DELETE** and **TAPE FEED** levers to get repeated Delete codes punched, but clicking two items simultaneously is not possible with most pointing devices, so in the emulator **CODE DELETE** repeats by itself.
+  - **CODE DELETE** &ndash; When this momentary lever is pressed, and provided the **PUNCH ON** lever is down, one Delete code will be punched. Delete codes are never printed. A Delete code consists of all six punches plus the small sprocket hole. This code is ignored by the tape reader when the tape is read back in. It was used to over-punch a frame that was punched in error, and is sometimes called the "rubout" code. If the lever is held down for more than a quarter-second, the punch will generate Delete codes at the punch's 10 character/second rate until the lever is released. Note that on a real Flexowriter you had to simultaneously press both the **CODE DELETE** and **TAPE FEED** levers to get repeated Delete codes punched, but clicking two items simultaneously is not possible with most pointing devices, so in the emulator **CODE DELETE** repeats by itself.
 
-  - **MAN INPUT** &ndash; This latching lever is used only when the Flexowriter is sending data to the LGP-21 in response to an Input command. It has no effect on the Flexowriter if an Input command is not in progress. If an Input command is issued to the Flexowriter with this lever down, the **MANUAL INPUT** lamp will light, the tape reader will not begin reading (even if it is in the "started" state), and only input from the keyboard will be accepted. If an Input command is issued to the Flexowriter with this lever up, the opposite occurs &ndash; the **MANUAL INPUT** lamp will not light, the reader will begin reading if it is in the "started" state, and keystrokes from the keyboard will be ignored.
+  - **MAN INPUT** &ndash; This latching lever is used only when the Flexowriter is sending data to the LGP-21 in response to an Input instruction. It has no effect on the Flexowriter if an Input instruction is not in progress. If this lever is down when an Input instruction is issued to the Flexowriter, the **MANUAL INPUT** lamp will light, the tape reader will not begin reading (even if it is in the "started" state), and only input from the keyboard will be accepted. If an Input instruction is issued to the Flexowriter with this lever up, the opposite occurs &ndash; the **MANUAL INPUT** lamp will not light, the reader will begin reading if it is in the "started" state, and keystrokes from the keyboard will be ignored.
 
   - **START COMP** &ndash; This momentary lever has exactly the same function as the **STOP READ** lever.
 
 The state of these levers is not preserved across emulator restarts. All levers default to the up position.
 
+> **Note:** There is presently some question on exactly how the **START READ**, **STOP READ**, and **MAN INPUT** levers interact. The preceding comments describe how the emulator works for version 0.13, but this is subject to change once more research on the inner workings of the Flexowriter has been completed.
+
 
 ## The Tape Reader Component
 
-The paper tape reader is shown above the paper area of the Flexowriter frame on the left, , as a small panel with a three-bar icon and a progress bar showing how much of the current tape-image buffer is yet to be read. The bar is extended all the way to the right after the reader has been loaded with one or more tape images. It shrinks towards the left as codes are read from the buffer.
+The paper tape reader is shown above the paper area of the Flexowriter frame on the left, as a small panel with a 3-bar icon and a progress bar showing how much of the current tape-image buffer is yet to be read. The bar is extended all the way to the right after the reader has been loaded with one or more tape images. It shrinks toward the left as codes are read from the buffer.
 
 ![LGP-21 Flexowriter Tape Reader Panel](images/lgp21-Flexowriter-Tape-Reader-Panel.png)
 
-The reader has a few simple controls. To access them, open its menu by clicking the three-bar icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> icon to the left of the progress bar.
+The reader has a few simple controls. To access them, open its menu by clicking the 3-bar icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> icon to the left of the progress bar.
 
 ![LGP-21 Flexowriter Tape Reader menu](images/lgp21-Flexowriter-Tape-Reader-Menu.png)
 
@@ -148,24 +159,26 @@ Selecting image files always appends their contents to the reader's internal buf
 The Flexowriter tape reader did not have the ability to rewind tapes &ndash; instead you removed the tape from the reader and repositioned it by hand.
 Being able to restart from the beginning of a tape image is occasionally useful, however, so the emulator provides a method &ndash; double-clicking the progress meter will reset the reader to the beginning of its internal buffer and reset the progress meter to show a full buffer.
 
-Attempting to read from the paper tape reader with an empty input buffer or no tape image loaded causes the reader to hang. If an Input command is executing, it can be terminated by clicking the **I/O** lamp on the Control Panel.
+Attempting to read from the paper tape reader with an empty input buffer or no tape image loaded causes the reader to hang. If an Input instruction is executing, it can be terminated by clicking the **I/O** lamp on the Control Panel.
 
 
 ## The Tape Punch Component
 
-The paper tape punch is shown above the paper area of the Flexowriter frame, on the right, as a small panel with a three-bar icon and a text box. The text box displays the most recently punched tape codes using the characters in the "PTX Image ASCII Char" column of the table in the [LGP-21 Tape Code](#lgp-21-tape-code) section below. The characters in this box will shift to the left as new codes are punched.
+The paper tape punch is shown above the paper area of the Flexowriter frame, on the right, as a small panel with a 3-bar icon and a text box. The text box displays the most recently punched tape codes using the characters in the "PTX Image ASCII Char" column of the table in the [LGP-21 Tape Code](#lgp-21-tape-code) section below. The characters in this box will shift to the left as new codes are punched.
 
 ![LGP-21 Flexowriter Tape Punch Panel](images/lgp21-Flexowriter-Tape-Punch-Panel.png)
 
-The reader has a few simple controls. To access them, open its menu by clicking the "three-bar "menu icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> icon to the right of the text box.
+The tape punch operates only when the **PUNCH ON** lever is down. See the discussion on the **PUNCH ON**, **TAPE FEED**, and **CODE DELETE** levers above for details.
+
+The reader has a few simple controls. To access them, open its menu by clicking the "3-bar" menu icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> icon to the right of the text box.
 
 ![LGP-21 Flexowriter Tape Punch menu](images/lgp21-Flexowriter-Tape-Punch-Menu.png)
 
-  - **Save PTX** &ndash; Converts the punch buffer to the `.ptx` ASCII text image format and opens a standard file-save dialog to store the image on your local system.
+  - **Save PTX** &ndash; Converts the punch buffer to the `.ptx` ASCII text image format and displays a standard file-save dialog to store the image on your local system.
 
-  - **Save PTP** &ndash; Converts the image buffer to the `.ptp` binary image format and opens a standard file-save dialog to store the image on your local system.
+  - **Save PTP** &ndash; Converts the image buffer to the `.ptp` binary image format and displays a standard file-save dialog to store the image on your local system.
 
-  - **Extract** &ndash; Opens a temporary window and copies the contents of the image buffer to that window as ASCII text, similar to the `.ptx` image format. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. Most browsers will allow you to print the text using a menu item or the `Ctrl+p` keys or their equivalent. If you save the window, _make sure that you save as text_, not HTML. When you are finished, simply close the temporary window.
+  - **Extract** &ndash; Opens a temporary window and copies the contents of the image buffer to that window as ASCII text, similar to the `.ptx` image format. From that temporary window you can save the contents of the window to a file or copy/paste the data into another program. Most browsers will allow you to print the text using a menu item or the `Ctrl+p` keys or their equivalent. If you save the window, _make sure that you save as **text**_, not HTML. When you are finished, simply close the temporary window.
 
   - **Clear** &ndash; Clears the punch image buffer and closes the panel.
 
@@ -178,7 +191,7 @@ Saving or extracting the image buffer does not alter the contents of the buffer.
 
 ## LGP-21 Tape Code
 
-The LGP-21 used a 6-bit character code.  The Flexowriter used with that system was modified to accept and generate that code. The Flexowriter supported only 51 of the possible 64 codes, however, and two of those codes, Tape-Feed and Delete were ignored when read from paper tape and were not printed. The Flexowriter could not generate the other 13 codes and they were ignored on input. The Tally tape reader and punch supported all 64 codes, however.
+The LGP-21 used a 6-bit character code.  The Flexowriter used with that system was modified to accept and generate that code. The Flexowriter supported only 51 of the possible 64 codes, however, and two of those codes, Tape-Feed and Delete were ignored when read from paper tape and were not printed. The Flexowriter could not generate the other 13 codes and those codes were ignored when read from tape or received from the LGP-21. The optional Tally tape reader and punch devices supported all 64 codes, however.
 
 The codes were punched on 1-inch wide, 8-level paper tape in the following format:
 
@@ -188,7 +201,7 @@ Where the `_` are unused channels on the tape and are ignored, and `.` represent
 
 The `6` and `5` channels are termed "zones," and serve to distinguish among numeric, alphabetic, and special characters. There are no codes for upper- vs lower-case letters. Instead there are shift codes that change the way that most codes are interpreted.
 
-The middle four channels (`1 2 3 4`) form a hexadecimal code. The LGP-21 could read and write either 4- or 6-bit code values. When reading and writing 4-bit values, the zone bits were stripped off during input and zones of `0 _ _ _ _ 1` supplied on output. Within the LGP-21 processor, the tape codes were rotated left one bit to the format `1 2 3 4 5 6`, which allowed 4-bit Input and Print instructions to work more efficiently.
+The middle four channels (`1 2 3 4`) form a hexadecimal code. The LGP-21 could read and write either 4- or 6-bit code values. When reading and writing 4-bit values, the zone bits were stripped off during input and zones of `0 _ _ _ _ 1` supplied on output. Within the LGP-21 processor, the tape codes were rotated left one bit to the format `1 2 3 4 5 6`, which placed both zone bits at the end of the code and allowed 4-bit Input and Print instructions to work efficiently.
 
 The following tables shows all of the LGP-21 tape codes with their character assignments, internal LGP-21 code, and the ASCII character assigned to them for use in the text-based `.ptx` tape-image files.
 
@@ -681,15 +694,15 @@ The Type-O-Matic feature works as follows:
   - Select and copy to the clipboard the text you want to paste. See below for details on preparing the text.
   - Paste that text into the emulator's window containing the Flexowriter frame. In order for this to work, that window must have "the focus." You may need to click somewhere in the window first to set the focus there. Pasting by means of `Ctrl-V`   and the window menu will work, but neither Chrome nor Firefox under Windows support paste using their right-click context menus.
   - A small panel will appear in the upper-right of the paper area with a progress bar and a couple of buttons. Multiple pastes will append to any existing text in the Type-O-Matic buffer.
-  - If an LGP-21 Input command is currently executing and the **MAN INPUT** lever is down, the pasted text will be submitted automatically, one character at a time, as if it had been typed on the keyboard. The progress bar will move from right to left as the keystrokes are submitted from the paste buffer, indicating the proportional amount of buffered text remaining.
-  - If an Input command is not currently executing, the pasted text will simply be printed.
+  - If an LGP-21 Input instruction is currently executing and the **MAN INPUT** lever is down, the pasted text will be submitted automatically, one character at a time, as if it had been typed on the keyboard. The progress bar will move from right to left as the keystrokes are submitted from the paste buffer, indicating the proportional amount of buffered text remaining.
+  - If an Input instruction is not currently executing, the pasted text will simply be printed.
   -  The panel will close once the buffer is empty.
 
 The Type-O-Matic panel that pops up on top of the paper area looks like this:
 
 ![LGP-21 Typewriter Type-O-Matic Panel](images/Type-O-Matic-Panel.png)
 
-When an Input command terminates, either by a Conditional-Stop (`'`) code or because the I/O was canceled, any Type-O-Matic keystroke submission that is in progress will stop. It will resume automatically when the next Input command is executed.
+When an Input instruction terminates, either by a Conditional-Stop (`'`) code or because the I/O was canceled, any Type-O-Matic keystroke submission that is in progress will stop. It will resume automatically when the next Input instruction is executed.
 
 Typing on the Flexowriter keyboard while Type-O-Matic submission is in progress should be avoided.
 
