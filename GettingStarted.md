@@ -1,6 +1,6 @@
 # Getting Started with the retro-lgp21 Emulator
 
-The retro-lgp21 emulator is an implementation of the General Precision LGP-21 computer system. The LGP-21 was a transistorized, binary, disk-memory system introduced in 1963. This page describes how to set up and start the emulator.
+The retro-lgp21 emulator is an implementation of the General Precision LGP-21 computer system. The LGP-21 was a binary, transistorized, disk-memory system introduced in 1963. This page describes how to set up and start the emulator.
 
 The emulator runs in a standard graphical web browser. It is written entirely in JavaScript, with HTML and CSS used to define the user interface. The emulator displays a replica of the LGP-21 control panel in your browser window. You operate and interact with the emulated LGP-21 through this control panel and your workstation keyboard. The intent is that you work with the emulator in much the same way you would have with a real LGP-21.
 
@@ -49,7 +49,7 @@ This section describes how to run the emulator and prepare it to run LGP-21 prog
 
 To run the emulator from our hosting site:
 
-  * In your browser, access the site at http://www.phkimpel.us/LGP-21/.
+  * In your browser, access the index page for the site at http://www.phkimpel.us/LGP-21/.
   * Click the "LGP-21 Emulator Home Page" link on that page.
 
 The page at that URL looks like this:
@@ -66,8 +66,9 @@ Using either method should display the emulator's Home Page:
 ![retro-lgp21 Emulator Home Page](images/lgp21-Home-Page.png)
 
 On that page, click the blue **Start the Emulator** button.
+  > Note: The **Configure System** button is used to modify the emulator's configuration, but the default configuration is usually sufficient in the beginning. See [Next Steps](#next-steps) below for more information.
 
-When you start the emulator, it will overlay the Home Page with the emulator's Control Panel and Flexowriter Panel. Depending on the currently-established configuration, it may open other pop-up windows for I/O devices. These windows may be resized and moved around your screen in any way you wish. That overlay looks similar to this:
+When you start the emulator, it will overlay the Home Page with the emulator's Control Panel and Flexowriter Panel. Depending on the currently-established configuration, it may open other pop-up windows for I/O devices. These windows may be resized and moved around your screen in any way you wish. That overlay looks like this:
 
 ![Emulator Main Page](images/lgp21-Main-Page.png)
 
@@ -82,7 +83,7 @@ In addition, while the emulator is running, minimizing the main window or making
 
 The default configuration for the emulator includes the Flexowriter typewriter and its integrated paper-tape reader and punch. To modify this default configuration, click the **Configure System** button on the Home Page before starting the emulator. This button is active only when the emulator is "powered off." See [Configuring the Emulator](ConfiguringTheEmulator) for more information.
 
-To shut down the emulator, _DOUBLE-click_ the white **POWER** lamp on the Control Panel. This will stop the processor if it is running, cancel any active I/O operation, and discard any unsaved output.
+To shut down the emulator, _DOUBLE-click_ the white **POWER** lamp on the Control Panel. This will stop the processor if it is running, cancel any active I/O operation, and discard any unsaved output. It will, however, preserve the contents of memory until the next time the emulator starts.
 
 For more information on operating the emulator once it is loaded, see these additional wiki pages:
 
@@ -112,7 +113,7 @@ Since the retro-lgp21 emulator user interface is designed to mimic the Control P
 
 Additional manuals, many in German, are available through [Jürgen Müller's LGP-21 site](https://www.e-basteln.de/computing/lgp21/lgp21-links/#start) and from the [Technikum29 Museum's GitHub site](https://github.com/technikum29/LGP-21/blob/main/manuals/).
 
-The LGP-21 was derived from and is mostly compatible with the better-known General Precision LGP-30. Information in many of the [LGP-30 manuals on bitsavers](https://bitsavers.org/pdf/generalPrecision/LGP-30/) may also be useful.
+The LGP-21 was derived from and is largely compatible with the better-known General Precision LGP-30, although the I/O instructions work differently. Information in many of the [LGP-30 manuals on bitsavers](https://bitsavers.org/pdf/generalPrecision/LGP-30/), as well as LGP-30 software routines that do not do I/O, may be useful with the LGP-21.
 
 Operating and technical information on the Friden Flexowriter is also available from [bitsavers](https://bitsavers.org/pdf/friden/). The Flexowriter was a complex, modular, and customizable device. The LGP-21 used a somewhat specialized variant of the device which is not specifically described in those documents. The closest technical description is in the [Friden Flexowriter Programmatic Technical Manual](https://bitsavers.org/pdf/friden/SP8673R2_Friden_Flexowriter_Programatic_Tech_Man_1962.pdf).
 
