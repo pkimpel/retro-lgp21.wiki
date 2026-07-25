@@ -55,7 +55,7 @@ This section discusses configuration of the emulator's input/output devices.
 
 ### Flexowriter
 
-The Flexowriter electric typewriter is part of the standard LGP-21 system configuration. It cannot be excluded from the configuration. In addition to being a typewriter, it has an integrated paper-tape reader and punch. The System Configuration window has the settings for the typewriter's left margin, number of columns, and tab stops. There are no configuration options for the reader and punch.
+The Flexowriter electric typewriter is part of the standard LGP-21 system configuration. It cannot be excluded from the configuration. In addition to being a typewriter, it has an integrated paper-tape reader and punch. The System Configuration window has the settings for the typewriter's left margin, number of columns, and tab stops. There are no configuration options for the Flexowriter's reader and punch.
 
 **Margin Left** is the 1-relative column in which printing will begin on a line. Specifying a value less than `1` is taken as `1` and specifies no margin.
 
@@ -63,7 +63,33 @@ The Flexowriter electric typewriter is part of the standard LGP-21 system config
 
 **Tab Stops** are specified as a list of 1-relative column numbers. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or at or beyond the configured total line width, are ignored.
 
-For details, see [Using the Flexowriter](UsingTheFlexowriter).
+These options can also be changed on the Flexowriter's Typewriter Menu while the emulator is running. For details, see [Using the Flexowriter](UsingTheFlexowriter).
+
+
+### Tally 141 Paper Tape Reader
+
+The Tally model 141 paper tape reader is an optional device and is not included in the default configuration. It works similarly to the Flexowriter tape reader, but operates at 60 frames per second and does not print the tape codes as they are read.
+
+The reader is a simple device and has only a single configuration setting, a pull-down list with three choices:
+
+  * **None** &ndash; the default setting. The reader is excluded from the configuration.
+  * **Enabled: 60 CPS** &ndash; the reader is included in the configuration.
+  * **Redirect to Flexowriter** &ndash; the reader is excluded from the configuration, but input commands directed to it will be redirected to the Flexowriter. This was the default prior to the Tally devices being available in emulator version 0.15.
+
+For details, see [Using the Tally Tape Devices](UsingTheTallyTapeDevices).
+
+
+### Tally 151  Paper Tape Punch
+
+The Tally model 151 paper tape punch is an optional device and is not included in the default configuration. It works similarly to the Flexowriter tape punch, but operates at 60 frames per second and does not print the tape codes as they are written.
+
+The punch is a simple device  and has only a single configuration setting, a pull-down list with three choices:
+
+  * **None** &ndash; the default setting. The punch is excluded from the configuration.
+  * **Enabled: 60 CPS** &ndash; the punch is included in the configuration.
+  * **Redirect to Flexowriter** &ndash; the punch is excluded from the configuration, but output commands directed to it will be redirected to the Flexowriter. This was the default prior to the Tally devices being available in emulator version 0.15.
+
+For details, see [Using the Tally Tape Devices](UsingTheTallyTapeDevices).
 
 
 ## Multiple Display Window Positioning

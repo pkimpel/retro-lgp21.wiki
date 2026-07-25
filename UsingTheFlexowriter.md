@@ -38,7 +38,7 @@ If the paper area is too small to show the full width or height of the printed t
 
 ### Typewriter Configuration
 
-A variety of typewriter carriage widths were available for the Flexowriter. The emulator models a variable-width carriage of from 32 to 255 columns. The characteristics of the typewriter are specified in the [[system configuration|ConfiguringTheEmulator]] by the following parameters:
+A variety of typewriter carriage widths were available for the Flexowriter. The emulator models a variable-width carriage of from 32 to 255 columns. The characteristics of the typewriter are specified in the [[system configuration|ConfiguringTheEmulator]] by the following parameters. These options can be changed on the [Typewriter Menu](#typewriter-menu) while the emulator is running:
 
   - **Margin Left** is the 1-relative column in which printing will begin on a line. Specifying a value less than 1 is taken as 1 and indicates no margin. The default is no margin.
   - **Columns** is the number of printable columns _beyond the left margin_. Values less than `32` are taken as `32`. The total width of a print line is therefore (`Margin-Left + Columns - 1`) and must not exceed 255. The default is 132 columns.
@@ -72,9 +72,11 @@ On the far right of the Flexowriter frame, across from the ribbon-color controls
 
 ### Typewriter Menu
 
-The contents of the paper area can be printed, saved, or cleared using a menu of buttons that is normally hidden. To display this menu, click the "3-bar"("hamburger") menu icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16" style="opacity:0.5"> in the upper-right of the paper area. This will open a small panel on top of that icon with buttons to control the typewriter output buffer:
+The contents of the paper area can be printed, saved, or cleared using a menu of buttons that is normally hidden. The menu also allows you to change the typewriter configuration of left margin, carriage width, and tab stops.
 
-![LGP-21 Typewriter Unload Panel](images/lgp21-Flexowriter-Typewriter-Menu.png)
+To display this menu, click the "3-bar"("hamburger") menu icon, <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16" style="opacity:0.5">, in the upper-right of the paper area. This will open a small panel on top of that icon with buttons to control the typewriter output buffer:
+
+![LGP-21 Typewriter Menu](images/lgp21-Flexowriter-Typewriter-Menu.png)
   - **Extract** &ndash; Opens a temporary window and copies the contents of the typewriter output buffer to that window. From that temporary window you can save the contents of the window to a file or copy/paste the data into another application. If you save directly from the window, _make sure that you save as **text**_, not HTML. When you are finished, simply close the temporary window.
 
   - **Print** &ndash; Displays a standard print dialog to print the contents of the buffer to a local device. Most modern browsers also have an option to print to a PDF file.
@@ -83,7 +85,14 @@ The contents of the paper area can be printed, saved, or cleared using a menu of
 
   - **Clear** &ndash; Clears the typewriter paper area and closes the panel.
 
-  - **Close** &ndash; Simply closes the panel.
+  - **Close** &ndash; Validates any changes to the configuration fields below and closes the panel.
+
+Below the buttons are three fields for the typewriter configuration. These configuration fields can be changed at any time, but it is best to make changes when the typewriter is not actively printing.
+  - **Margin Left** &ndash; the 1-relative column in which printing will begin on a line. Specifying a value less than `1` is taken as `1` and specifies no margin.
+
+  - **Columns** &ndash; the number of printable columns beyond the left margin. Values less than `32` are taken as `32`. The total width of a print line is therefore `Margin-Left + Columns - 1` and must not exceed 255.
+
+  - **Tab Stops** &ndash; specifies a list of 1-relative column numbers. Tab stops must be in ascending order. Stop numbers are relative to column 1 on the carriage and not to the left margin. Any tab stops at or before the left margin, or at or beyond the configured total line width, are ignored.
 
 
 ## The Lever Switches
@@ -143,14 +152,15 @@ The state of the latching levers **COND STOP**, **PUNCH ON**, and **MAN INPUT** 
 
 ## The Tape Reader Component
 
-The paper tape reader is shown above the paper area of the Flexowriter frame on the left, as a small panel with a 3-bar icon and a progress bar showing how much of the current tape-image buffer is yet to be read. The bar is extended all the way to the right after the reader has been loaded with one or more tape images. It shrinks toward the left as codes are read from the buffer. The following image shows the reader with a nearly-full buffer.
+The paper-tape reader is shown above the paper area of the Flexowriter frame on the left, as a small panel with a 3-bar icon and a progress bar showing how much of the current tape-image buffer is yet to be read. The bar is extended all the way to the right after the reader has been loaded with one or more tape images. It shrinks toward the left as codes are read from the buffer. The following image shows the reader with a nearly-full buffer.
 
 ![LGP-21 Flexowriter Tape Reader Panel](images/lgp21-Flexowriter-Tape-Reader-Panel.png)
 
-The reader has a few simple controls. To access them, open its menu by clicking the 3-bar icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> to the left of the progress bar.
+The reader has a few simple controls. To access them, open its menu by clicking the 3-bar icon, <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16">, to the left of the progress bar.
 
 ![LGP-21 Flexowriter Tape Reader menu](images/lgp21-Flexowriter-Tape-Reader-Menu.png)
 
+The menu contains the following controls:
   - **Auto** &ndash; this pull-down list selects the format of tape-image files to be loaded, as discussed next.
   - **UNLOAD** &ndash; clicking this button will empty the reader's internal buffer.
   - **CLOSE** &ndash; clicking this button will close the menu.
@@ -159,38 +169,47 @@ Between the pull-down list and **UNLOAD** button is some text that shows the cur
 
 To load the tape reader, open the menu and select the format for the tape image from the pull-down list, then click the file picker's **Browse** or **Choose Files** button and select one or more image files from your local system. The contents of the file(s) will be loaded into the reader's internal buffer. _You must select the format before selecting a file_.
 
-The pull-down list offers following image format options:
-  - **Auto** &ndash; loads the tape image according to the format specified by the file name extension. The reader recognizes extensions `.ptp` and `.ptx`. All other extensions are treated as if they were `.ptp`.
-  - **.ptp** &ndash; loads the tape image as a binary format with one tape frame per byte.
-  - **.ptx** &ndash; loads the tape image as text where the tape frames are represented by ASCII characters.
+The pull-down list offers following tape-image format options:
+  - **Auto** &ndash; loads the tape image according to the format specified by the file name extension. The reader recognizes extensions `.ptp` and `.ptx`. All other extensions are treated as ~~if they were `.ptp`~~ an error and will cause the load to be aborted.
+  - **.ptp** &ndash; loads the tape image as a binary format with one tape frame per byte, regardless of the actual format of the data in the file.
+  - **.ptx** &ndash; loads the tape image as text where the tape frames are represented by ASCII characters, regardless of the actual format of the data in the file.
 
 See [Paper Tape Image Files](#paper-tape-image-files) in the Appendix for details on these image file formats.
 
-Selecting one or more files initiates the load. The menu will remain open for about two seconds after that and then close automatically.
+Selecting one or more files initiates the load. The menu will remain open for about three seconds after that and then close automatically.
 
-You can load multiple tape-image files into the reader. They will be concatenated into the reader's buffer in the order loaded and will thereafter behave as one long tape image. When loading as **Auto**, each file is loaded according to its file name extension. When loading as one of the specific formats, each file is loaded as that format.
+You can load multiple tape-image files into the reader. They will be concatenated into the reader's buffer in the order loaded and will thereafter behave as one long tape image.
+  - When loading as **Auto**, each file is loaded according to its file name extension. If any selected file does not have an extension of `.ptp` or `.ptx`, all selected files are rejected and no load takes place. The reader will display an alert listing the files with invalid extensions.
+  - When loading as one of the specific formats, each file is loaded as that format, regardless of its extension.
 
-Note, however, that if you select multiple files at once in the file picker control, the order in which those files are loaded is determined by the operating system and browser being used. If you need to control the order of the image data in the buffer, select the files one at a time with separate invocations of the file picker.
+Note, however, that when you select multiple files at once in the file picker control, the order in which those files are loaded is determined by the operating system and browser being used. If you need to control the order of the image data in the buffer, select the files one at a time with separate invocations of the file picker.
 
-Selecting image files appends their contents to the reader's internal buffer.
+Selecting tape-image files appends their contents to the reader's internal buffer.
   - Loading one or more new tape images into the reader once any existing image data in the buffer has been read to its end discards the existing image data before appending the new image data to the buffer.
-  - Otherwise, once one or more image files are loaded into the reader, the only way to remove them and completely clear the buffer is by clicking the reader menu's **UNLOAD** button.
+  - Otherwise, the new images are appended to the existing data in the buffer. Once one or more image files are loaded into the reader, the only way to remove them and completely clear the buffer is by clicking the reader menu's **UNLOAD** button.
 
 The Flexowriter tape reader did not have the ability to rewind tapes &ndash; instead you removed the tape from the reader and repositioned it by hand.
 Being able to restart from the beginning of a tape image is occasionally useful, however, so the emulator provides a method &ndash; double-clicking the progress meter will reset the reader to the beginning of its internal buffer and reset the progress meter to show a full buffer.
 
-Attempting to read from the paper tape reader with an empty input buffer or no tape image loaded causes the reader to hang. If an Input instruction is executing, it will also be suspended, but can be terminated by  typing the Conditional-Stop code (`'`) on the keyboard or clicking the **<span style="white-space:nowrap">I/O</span>** lamp on the Control Panel to cancel the <span style="white-space:nowrap">I/O</span>.
+Attempting to read from the paper-tape reader with an exhausted input buffer or no tape image loaded causes the reader to hang. If an Input instruction is executing, that instruction will also be suspended. At that point, there are three options:
+  1. The Input instruction can be terminated normally by typing the Conditional-Stop code (`'`) on the keyboard. The LGP-21 will continue execution with the next instruction in sequence.
+  2. The instruction can also be terminated by clicking the **<span style="white-space:nowrap">I/O</span>** lamp on the Control Panel to cancel the <span style="white-space:nowrap">I/O</span>. This will clear the A register and leave the Processor in a halted state.
+  3. Load additional paper-tape image data into the reader and press the **START READ** lever switch. This will restart the reader and resume sending tape codes to the LGP-21.
 
 
 ## The Tape Punch Component
 
-The paper tape punch is shown above the paper area of the Flexowriter frame, on the right, as a small panel with a 3-bar icon and a text box. The text box displays the most recently punched tape codes using the characters in the "PTX Image ASCII Char" column of the table in the [LGP-21 Tape Code](#lgp-21-tape-code) section below. The characters in the text box will shift to the left as new codes are punched.
+The paper-tape punch is shown above the paper area of the Flexowriter frame, on the right, as a small panel with a 3-bar icon and a text box. The text box displays the most recently punched tape codes using the characters in the "PTX Image ASCII Char" column of the table in the [LGP-21 Tape Code](#lgp-21-tape-code) section below. The characters in the text box will shift to the left as new codes are punched.
+
+As tape codes are received from the LGP-21, they are stored in an internal buffer. The menu described below has buttons that allow you to extract the buffered punch data in a few different forms.
+
+The capacity of the punch buffer is 262,143 tape codes, about seven hours of punching and almost 2200 feet (660m) of tape. If this limit is exceeded, the punch will go not ready and the border of the text box of recently-punched characters will turn red. The only cure for this is to clear the tape buffer from the punch menu described below. You may wish to save the existing contents of the buffer before clearing it.
 
 ![LGP-21 Flexowriter Tape Punch Panel](images/lgp21-Flexowriter-Tape-Punch-Panel.png)
 
 The tape punch operates only when the **PUNCH ON** lever is down. See the discussion on the **PUNCH ON**, **TAPE FEED**, and **CODE DELETE** levers above for details.
 
-The reader has a few simple controls. To access them, open its menu by clicking the "3-bar" icon <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16"> to the right of the text box.
+The punch has a few simple controls. To access them, open its menu by clicking the "3-bar" icon, <img src="https://github.com/pkimpel/retro-lgp21/blob/main/webUI/resources/icons8-menu-24.png" height="16">, to the right of the text box.
 
 ![LGP-21 Flexowriter Tape Punch menu](images/lgp21-Flexowriter-Tape-Punch-Menu.png)
 
@@ -203,6 +222,8 @@ The reader has a few simple controls. To access them, open its menu by clicking 
   - **Clear** &ndash; Clears the punch image buffer and closes the panel.
 
   - **Close** &ndash; Simply closes the panel.
+
+See [Paper Tape Image Files](#paper-tape-image-files) below in the Appendix for details on these image file formats.
 
 Saving or extracting the image buffer does not alter the contents of the buffer. Thus, you can save the buffer in multiple formats if desired. Each of the save dialogs provides a default file name with the appropriate extension, which you can change before saving. If your browser saves the file without opening a dialog, check your browser settings &ndash; there should be an option to select where downloads are to be saved.
 

@@ -29,7 +29,7 @@ On the right of the **MODE** switch are two buttons, **EXECUTE** and **FILL CLEA
 
 The positions of all of the switches on the gray frame are preserved across emulator shutdowns and restarts.
 
-Below the **TC** switch is a run timer. It counts seconds and hundredths when the Processor is running and stops when the Processor is halted. It also pauses when the main window is hidden and emulation is suspended. You can reset the timer to zero at any time by double-clicking it.
+Below the **TC** switch is a run timer. It counts in increments of 0.1 seconds when the Processor is running and pauses when the Processor is halted. It also pauses when the main window is hidden and emulation is suspended. You can reset the timer to zero at any time by double-clicking it.
 
 This timer was not present on a real LGP-21 but is provided in the emulator as a convenience for timing programs while they run.
 
@@ -40,7 +40,7 @@ The white frame has four square lamps:
 
 - **POWER** &ndash; This white lamp lights when the emulator is loaded and ready to use. The emulator automatically "powers on" when it is loaded. _DOUBLE click_ the lamp to shut down the emulator gracefully. The processor will be halted if it is running and any active <span style="white-space:nowrap">I/O</span> operation will be canceled. The lamp will grow dim over the next couple of seconds and then the window overlay containing the Control Panel and Flexowriter windows will close, revealing the Home Page underneath. At that point you can use the Home page window for other purposes, including moving to a different web page.
 
-- **I/O** &ndash; This white lamp lights when an <span style="white-space:nowrap">I/O</span> instruction (Input or Print) is executing in the Processor. It also lights when you set the **MODE** switch to **MAN INPUT**, because that setting causes the Processor to be put into a state similar to that of an Input instruction addressing the Flexowriter. When the lamp is lit, clicking it will cancel the <span style="white-space:nowrap">I/O</span> in progress, _except_ when the **MODE** switch is in **MAN INPUT**. That <span style="white-space:nowrap">I/O</span> cannot be canceled and persists until you switch out of **MAN INPUT**.
+- **I/O** &ndash; This white lamp lights when an <span style="white-space:nowrap">I/O</span> instruction (Input or Print) is executing in the Processor. It also lights when you set the **MODE** switch to **MAN INPUT**, because that setting causes the Processor to be put into a state similar to that of an Input instruction addressing the Flexowriter. When the lamp is lit, clicking it will cancel the <span style="white-space:nowrap">I/O</span> in progress, _except_ when the **MODE** switch is in **MAN INPUT**. That <span style="white-space:nowrap">I/O</span> state cannot be canceled and persists until you switch out of **MAN INPUT**. Clicking this lamp will also clear the A register and leave the Processor in a halted state.
 
 - **STOP** &ndash; This red lamp lights when the Processor is halted. <!-- It may blink off briefly when pressing keys on the Flexowriter keyboard during an Input instruction because the Processor runs briefly to store the keystroke's internal code in the accumulator. --> The **STOP** and **START** lamps are complementary &ndash; whenever one is on, the other will be off.
 
